@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>논산 딸기 농장 카페 - 딸구</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Dodum:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-red: #CD5C5C;       /* 딸구 레드 */
+            --sub-green: #84A98C;      /* 논산 팜 그린 */
+            --bg-beige: #EFE6DD;       /* 할매집 토스트 베이지 */
+            --text-dark: #2F3E32;      /* 짙은 그린 브라운 */
+            --white: #FFFFFF;
+            --light-green: rgba(132, 169, 140, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Gowun Dodum', sans-serif;
+            background-color: var(--bg-beige);
+            color: var(--text-dark);
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        /* 대단히 둥글고 귀여운 Gamja Flower 폰트 적용 */
+        h1, h2, h3, .btn, .logo, .slogan, .tab-btn, .month-box, .menu-price {
+            font-family: 'Gamja Flower', cursive;
+            font-weight: normal;
+        }
+
+        /* 헤더 스타일 (마우스 스크롤 시 화면 위로 함께 스크롤되는 구조) */
+        header {
+            background-color: var(--white);
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-bottom: 4px dashed var(--sub-green);
+        }
+
+        /* 헤더 상단 캐릭터 일러스트 배너 */
+        .header-banner {
+            width: 100%;
+            max-width: 768px;
+            margin: 0 auto;
+            height: 200px;
+            background-image: url('Gemini_Generated_Image_7134q17134q17134.png');
+            background-size: cover;
+            background-position: center 35%;
+            border-bottom: 2px solid rgba(132, 169, 140, 0.2);
+        }
+
+        .header-text-container {
+            max-width: 768px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 2px;
+        }
+
+        .logo {
+            font-size: 36px;
+            color: var(--main-red);
+            line-height: 1;
+        }
+
+        .slogan {
+            font-size: 20px;
+            color: var(--sub-green);
+        }
+
+        /* 섹션 공통 제목 스타일 */
+        .section-title {
+            font-size: 28px;
+            color: var(--main-red);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* 메인 컨테이너 (모바일 반응형 기준 max-width) */
+        main {
+            max-width: 768px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* 공통 카드 보드 스타일 */
+        .content-box {
+            background-color: var(--white);
+            border-radius: 28px;
+            padding: 30px 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.03);
+            border: 3px solid rgba(132, 169, 140, 0.15);
+        }
+
+        /* 2. 히어로 섹션 */
+        .hero-section {
+            text-align: center;
+        }
+
+        .hero-text {
+            font-size: 17.5px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            padding: 0 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--main-red);
+            color: var(--white);
+            padding: 10px 45px;
+            font-size: 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 5px 10px rgba(205, 92, 92, 0.35);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+            background-color: #B54F4F;
+        }
+
+        /* 딸구네 자랑거리 (브랜드 스토리 블록) */
+        .story-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: rgba(132, 169, 140, 0.06);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px dashed var(--sub-green);
+            text-align: left;
+        }
+
+        .story-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .story-icon {
+            font-size: 22px;
+            line-height: 1.2;
+        }
+
+        .story-content h4 {
+            font-size: 17px;
+            color: var(--main-red);
+            margin-bottom: 2px;
+        }
+
+        .story-content p {
+            font-size: 14.5px;
+            color: var(--text-dark);
+        }
+
+        /* 카페 메뉴 섹션 (귀여운 이미지 카드 레이아웃) */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .menu-card {
+            background-color: var(--bg-beige);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .menu-card:active {
+            transform: scale(0.98);
+            border-color: var(--main-red);
+        }
+
+        /* 임시 일러스트 플레이스홀더를 대신하는 귀여운 메뉴 그래픽 영역 */
+        .menu-img-box {
+            width: 100%;
+            height: 140px;
+            background-color: #F5ECE3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            position: relative;
+            border-bottom: 2px dashed rgba(132, 169, 140, 0.2);
+        }
+
+        .menu-img-box::after {
+            content: '🍓';
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            font-size: 16px;
+        }
+
+        .menu-details {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            background-color: var(--white);
+        }
+
+        .menu-details h3 {
+            font-size: 21px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .menu-details p {
+            font-size: 13.5px;
+            color: #607063;
+            margin-bottom: 10px;
+            flex-grow: 1;
+        }
+
+        .menu-price {
+            font-size: 20px;
+            color: var(--main-red);
+            font-weight: bold;
+            text-align: right;
+            border-top: 1px dotted rgba(132, 169, 140, 0.3);
+            padding-top: 6px;
+        }
+
+        /* 딸기 품종 소개 탭 메뉴 섹션 */
+        .tab-menu {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background-color: var(--bg-beige);
+            border: none;
+            padding: 12px 5px;
+            font-size: 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background-color: var(--sub-green);
+            color: var(--white);
+            box-shadow: 0 4px 8px rgba(132, 169, 140, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+            background-color: rgba(205, 92, 92, 0.03);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px dashed var(--main-red);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .variety-title {
+            font-family: 'Gamja Flower', cursive;
+            font-size: 24px;
+            color: var(--main-red);
+            margin-bottom: 5px;
+        }
+
+        .variety-desc {
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* 딸기 시즌 캘린더 섹션 */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .month-box {
+            background-color: var(--bg-beige);
+            border-radius: 16px;
+            padding: 12px 5px;
+            text-align: center;
+            font-size: 18px;
+            color: #708073;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .month-box.active {
+            background-color: rgba(205, 92, 92, 0.1);
+            border-color: var(--main-red);
+            color: var(--main-red);
+            font-weight: bold;
+        }
+
+        .month-box.active::after {
+            content: '🍓';
+            display: block;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .calendar-notice {
+            font-size: 14px;
+            text-align: center;
+            margin-top: 15px;
+            color: #607063;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 푸터 스타일 */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--bg-beige);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 5px solid var(--main-red);
+        }
+
+        .footer-container {
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .footer-info {
+            font-size: 15px;
+            opacity: 0.85;
+            letter-spacing: 0.5px;
+        }
+
+        /* 모바일 반응형 뷰 최적화 */
+        @media (max-width: 600px) {
+            .header-banner { height: 150px; }
+            .logo { font-size: 32px; }
+            .slogan { font-size: 18px; }
+            .section-title { font-size: 24px; }
+            .hero-text { font-size: 16px; }
+            .menu-grid { grid-template-columns: 1fr; gap: 15px; }
+            .menu-img-box { height: 160px; }
+            .calendar-grid { grid-template-columns: repeat(3, 1fr); }
+            .tab-btn { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-banner"></div>
+        <div class="header-text-container">
+            <div class="logo">딸구</div>
+            <div class="slogan">할매 할배가 밭서 막 따왔슈! 🍓</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section content-box">
+            <p class="hero-text">
+                논산 벌판에서 할머니와 할아버지가 땀방울 흘려 직접 키운 싱싱한 생딸기만 고집해유. 
+                정성으로 재배한 밭딸기 그대로 투박하지만 정 가득한 농장 카페 메뉴로 대접할팅개 
+                얼른 와서 한 입 잡숴봐유!
+            </p>
+            
+            <div class="story-grid">
+                <div class="story-item">
+                    <span class="story-icon">🚜</span>
+                    <div class="story-content">
+                        <h4>직접 재배한 딸기</h4>
+                        <p>새벽이슬 맞아가며 할매 할배 손으로 고르게 수확했슈.</p>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <span class="story-icon">✨</span>
+                    <div class="story-content">
+                        <h4>최고 품질 딸기</h4>
+                        <p>알이 야물딱지고 당도가 높아서 한 입 물면 과즙이 터져유.</p>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <span class="story-icon">🗺️</span>
+                    <div class="story-content">
+                        <h4>논산 생산지</h4>
+                        <p>햇살 좋고 물 맑은 딸기의 고장 충남 논산 벌판 출신이래유.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" id="ctaButton">📍 오시는 길</button>
+        </section>
+
+        <section class="menu-section content-box">
+            <h2 class="section-title">딸구네 농장 카페 메뉴 ☕</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-img-box">🥛</div>
+                    <div class="menu-details">
+                        <h3>할매 시그니처 딸기라떼</h3>
+                        <p>생딸기를 아낌없이 으깨 넣어 씹는 맛이 일품인 대표 라떼</p>
+                        <div class="menu-price">6,500원</div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-img-box">🥧</div>
+                    <div class="menu-details">
+                        <h3>밭딸기 크림 타르트</h3>
+                        <p>갓 수확한 싱싱한 딸기를 바삭한 타르트 위에 가득 얹은 디저트</p>
+                        <div class="menu-price">7,000원</div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-img-box">🍹</div>
+                    <div class="menu-details">
+                        <h3>할배가 짠 100% 주스</h3>
+                        <p>물 한 방울 섞지 않고 오직 논산 딸기로만 꽉 채운 건강 주스</p>
+                        <div class="menu-price">6,800원</div>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-img-box">🍧</div>
+                    <div class="menu-details">
+                        <h3>가마솥 딸기 눈꽃빙수</h3>
+                        <p>부드러운 우유 얼음 위에 직접 만든 딸기청을 산처럼 쌓은 빙수</p>
+                        <div class="menu-price">13,000원</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="variety-section content-box">
+            <h2 class="section-title">딸구네 명품 딸기 종류 🌿</h2>
+            <div class="tab-menu">
+                <button class="tab-btn active" onclick="openTab(event, 'seolhyang')">설향</button>
+                <button class="tab-btn" onclick="openTab(event, 'kingsberry')">킹스베리</button>
+                <button class="tab-btn" onclick="openTab(event, 'vitaberry')">비타베리</button>
+            </div>
+
+            <div id="seolhyang" class="tab-content active">
+                <h3 class="variety-title">국민 딸기 '설향' 🍓</h3>
+                <p class="variety-desc">새콤달콤한 맛의 조화가 아주 기가 막혀유! 과즙이 입안 가득 넘쳐나서 남녀노소 누구나 호불호 없이 가장 좋아하는 딸구네 효자 품종이래유.</p>
+            </div>
+
+            <div id="kingsberry" class="tab-content">
+                <h3 class="variety-title">주먹만 한 '킹스베리' 👑</h3>
+                <p class="variety-desc">크기 보고 깜짝 놀라지 마셔유! 일반 딸기보다 두세 배는 커서 씹는 맛이 일품이고, 은은하게 번지는 달콤한 복숭아 향이 아주 매력적이여유.</p>
+            </div>
+
+            <div id="vitaberry" class="tab-content">
+                <h3 class="variety-title">상큼달콤 '비타베리' ✨</h3>
+                <p class="variety-desc">비타민C가 아주 꽉 들어차서 이름도 비타베리여유! 아삭아삭 씹히는 식감이 좋고 달콤한 맛 뒤에 상큼함이 톡 터져서 먹으면 힘이 불끈 나유!</p>
+            </div>
+        </section>
+
+        <section class="calendar-section content-box">
+            <h2 class="section-title">딸구네 생딸기 달력 📅</h2>
+            <div class="calendar-grid">
+                <div class="month-box">10월</div>
+                <div class="month-box">11월</div>
+                <div class="month-box active">12월</div>
+                <div class="month-box active">1월</div>
+                <div class="month-box active">2월</div>
+                <div class="month-box active">3월</div>
+                <div class="month-box active">4월</div>
+                <div class="month-box active">5월</div>
+                <div class="month-box">6월</div>
+                <div class="month-box">7월</div>
+                <div class="month-box">8월</div>
+                <div class="month-box">9월</div>
+            </div>
+            <p class="calendar-notice">※ 초겨울(12월)부터 늦봄(5월)까지가 딸구가 가장 달고 싱싱한 제철이래유!</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">딸구</div>
+            <div class="footer-info">대표번호: 010-****-****</div>
+        </div>
+    </footer>
+
+    <script>
+        // 오시는 길 버튼 이벤트 리스너
+        document.getElementById('ctaButton').addEventListener('click', function() {
+            alert('충남 논산시 딸기밭 골목길로 오셔유! 할매 할배가 버선발로 기다릴팅개 안전하게 오셔유 👵👴🍓');
+        });
+
+        // 딸기 품종 소개 탭 제어 함수
+        function openTab(evt, varietyName) {
+            var i, tabcontent, tablinks;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            document.getElementById(varietyName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
